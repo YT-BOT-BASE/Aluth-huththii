@@ -1,0 +1,34 @@
+{
+    "name": "SO MINI BOT",
+    "description": "🤖 WhatsApp Bot by Shanuka Shameen with Auto Reply & Status React",
+    "logo": "https://i.ibb.co/your-image.jpg",
+    "repository": "https://github.com/shanuka/so-mini-bot",
+    "keywords": ["whatsapp-bot", "so-mini-bot", "shanuka-shameen"],
+    "success_url": "/", 
+    "buildpacks": [
+        { "url": "https://github.com/heroku/heroku-buildpack-nodejs#latest" },
+        { "url": "https://github.com/jonathanong/heroku-buildpack-ffmpeg-latest" }
+    ],
+    "env": {      
+        "PORT": {
+            "description": "Port for web app",
+            "value": "5000",
+            "required": false 
+        },
+        "OWNER_NUMBER": {
+            "description": "Owner WhatsApp Number",
+            "value": "94724389699",
+            "required": true 
+        },
+        "BOT_NAME": {
+            "description": "Bot Display Name",
+            "value": "🤖 SO MINI BOT ✨",
+            "required": true 
+        },
+        "OWNER_NAME": {
+            "description": "Owner Name",
+            "value": "Shanuka Shameen",
+            "required": true 
+        }
+    }   
+}

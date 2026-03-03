@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 SO MINI BOT ✨</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 30px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .owner-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 4px solid white;
+            margin-bottom: 15px;
+            object-fit: cover;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .bot-name {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .owner-name {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .input-section {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-group input {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #f093fb;
+            box-shadow: 0 0 0 3px rgba(240,147,251,0.2);
+        }
+
+        .input-group button {
+            padding: 15px 25px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border: none;
+            border-radius: 15px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .input-group button:hover {
+            transform: scale(1.05);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            border-color: #f093fb;
+            box-shadow: 0 10px 25px rgba(240,147,251,0.3);
+        }
+
+        .menu-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .menu-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .menu-desc {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .status-section {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .status-label {
+            color: #666;
+        }
+
+        .status-value {
+            font-weight: bold;
+        }
+
+        .status-value.online {
+            color: #28a745;
+        }
+
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #f093fb;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+            display: none;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            display: none;
+            z-index: 1000;
+            animation: slideUp 0.3s ease;
+        }
+
+        .code-box {
+            background: #333;
+            color: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .code-box:hover {
+            background: #444;
+            transform: scale(1.02);
+        }
+
+        @media (max-width: 480px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .bot-name {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="https://ui-avatars.com/api/?name=Shanuka+Shameen&size=200&background=f093fb&color=fff&bold=true" alt="Owner" class="owner-img">
+            <div class="bot-name">🤖 SO MINI BOT ✨</div>
+            <div class="owner-name">👑 Owner: Shanuka Shameen</div>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="usersCount">0</div>
+                    <div class="stat-label">Users</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="commandsCount">50+</div>
+                    <div class="stat-label">Commands</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="uptimeCount">24/7</div>
+                    <div class="stat-label">Uptime</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="input-section">
+                <div class="input-group">
+                    <input type="text" id="number" placeholder="Enter your number (947xxxxxxx)" value="94724389699">
+                    <button id="submit">Connect</button>
+                </div>
+                <div class="loader" id="loader"></div>
+                <div id="pair"></div>
+            </div>
+
+            <h3 style="margin-bottom: 15px;">📋 Quick Menu</h3>
+            <div class="menu-grid">
+                <div class="menu-card" onclick="location.href='#menu'">
+                    <div class="menu-icon">📥</div>
+                    <div class="menu-title">Download</div>
+                    <div class="menu-desc">Songs, Videos, etc</div>
+                </div>
+                <div class="menu-card" onclick="location.href='#menu'">
+                    <div class="menu-icon">🎨</div>
+                    <div class="menu-title">Creative</div>
+                    <div class="menu-desc">AI, Stickers, Fonts</div>
+                </div>
+                <div class="menu-card" onclick="location.href='#menu'">
+                    <div class="menu-icon">🛠️</div>
+                    <div class="menu-title">Tools</div>
+                    <div class="menu-desc">Weather, Calc, etc</div>
+                </div>
+                <div class="menu-card" onclick="location.href='#menu'">
+                    <div class="menu-icon">👑</div>
+                    <div class="menu-title">Owner</div>
+                    <div class="menu-desc">Shanuka Shameen</div>
+                </div>
+            </div>
+
+            <div class="status-section">
+                <h3 style="margin-bottom: 15px;">📊 Bot Status</h3>
+                <div class="status-item">
+                    <span class="status-label">Bot Name:</span>
+                    <span class="status-value">SO MINI BOT</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Version:</span>
+                    <span class="status-value">1.0.0</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Status:</span>
+                    <span class="status-value online">🟢 Online</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Owner:</span>
+                    <span class="status-value">Shanuka Shameen</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Number:</span>
+                    <span class="status-value">94724389699</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Auto Reply:</span>
+                    <span class="status-value">✅ Active</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Status React:</span>
+                    <span class="status-value">✅ Active</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+        let numberInput = document.getElementById('number');
+        let submitBtn = document.getElementById('submit');
+        let loader = document.getElementById('loader');
+        let pairDiv = document.getElementById('pair');
+        let toast = document.getElementById('toast');
+
+        // Set owner number as default
+        numberInput.value = '94724389699';
+
+        function showToast(msg) {
+            toast.innerText = msg;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        function copyCode(text) {
+            navigator.clipboard.writeText(text);
+            showToast('✅ Code copied!');
+        }
+
+        submitBtn.addEventListener('click', async () => {
+            let number = numberInput.value.replace(/\D/g, '');
+            
+            if (!number) {
+                showToast('❌ Please enter a number');
+                return;
+            }
+
+            loader.style.display = 'block';
+            pairDiv.innerHTML = '';
+
+            try {
+                let response = await axios.get(`/code?number=${number}`);
+                let data = response.data;
+                
+                loader.style.display = 'none';
+                
+                if (data.code) {
+                    pairDiv.innerHTML = `
+                        <div class="code-box" onclick="copyCode('${data.code}')">
+                            <strong>CODE: ${data.code}</strong>
+                            <br>
+                            <small>Click to copy</small>
+                        </div>
+                    `;
+                } else {
+                    pairDiv.innerHTML = `<div style="color: red; text-align: center;">❌ Error: ${data.error || 'Unknown error'}</div>`;
+                }
+            } catch (error) {
+                loader.style.display = 'none';
+                pairDiv.innerHTML = `<div style="color: red; text-align: center;">❌ Connection failed</div>`;
+            }
+        });
+
+        // Update users count (random for demo)
+        setInterval(() => {
+            let count = Math.floor(Math.random() * 500) + 100;
+            document.getElementById('usersCount').innerText = count;
+        }, 5000);
+    </script>
+</body>
+</html>
